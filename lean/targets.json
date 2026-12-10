@@ -24,6 +24,30 @@
           "value": "这一刻画把严格可缩放性的几何解释推广到测量结果数超过状态空间中单纯形顶点数的情形，并通过提升空间中的正重心坐标联系测量概率，保留全部测量结果标号。"
         }
       },
+      "review": {
+        "boundary_cases": "The condition n>d+1 excludes minimal measurements. Repeated or zero measurement vectors retain positive outcome weights and their labels. With d=0 and n=2 the lift is a segment and the distinct-triple condition is empty.",
+        "correspondence": {
+          "conclusion": "Strict positive scalings yield the single all-vector frame identity exactly when there exists an (n−1)-dimensional lift satisfying the barycentric, Gram, interior, angle, normality, adjoint and per-label recovery requirements.",
+          "correspondence": "Each clause uses verbatim text from the frozen README and a verbatim fragment from Target.lean. The decoded English and Chinese publication fields express the same mathematical obligations and match the supplied same-version KaTeX record.",
+          "definitions": "Proposition 2 and Definitions 3 and 6 supply the measurement, strict frame and IC conditions. Section 3, Theorem 7(b), Definition 8, Proposition 9 and Definition 10 supply the simplex terminology. The archive specifies the lift and map.",
+          "hypotheses": "The target fixes a finite-dimensional real inner product space with a compact convex state body containing zero in its interior. The n>d+1 labelled vectors satisfy dual membership, positive normalized weights, weighted closure and spanning.",
+          "reviewer": "site-review-j47YCeX7O5jU3IzUkAP_hEAgkV8pO7JPEHZZSPEbN7g",
+          "scope": "The original problem is §8.4(i). The broader dimension quantifier belongs to the archive’s precise answer, whose specialization covers the paper’s d≥2 convention. The realisability, chirality and instrument questions have independent source coordinates.",
+          "source_statement": "The authors ask which geometric configuration plays the role of the orthocentric simplex for non-minimal s-tight IC measurements. The frozen README specifies the weighted simplex lift as the proposed answer and includes the entire biconditional."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proposed proof imports Target and D5.S3.Analytic.Convexity.BerezaMeasurementSimplexLift with TrureTuring pinned at 1161e97e2525bf5f234321685d4420c8c52f30a4. The pinned endpoint supplies both directions.",
+        "domains": "Lean quantifies H with a real inner product and finite dimension and takes S : Set H. Fin n encodes the two labelled families. The lift can be chosen in a finite-dimensional real coordinate space, as permitted by its E : Type field.",
+        "evidence": {
+          "audit_sha256": "7787d8608b8c6c7b764c1bc3e48b81f2db4e6dc8143c5e59db24b7496353d269",
+          "owner_pull_request": 1,
+          "proposal_sha256": "882d21a55afa975f4fd1377e177c6dc588ee95139ea0b651ce82ea7bdb13a3ef"
+        },
+        "nonvacuity": "Take the closed unit disk in the Euclidean plane with the four signed coordinate vectors and weights 1/4. Both dimensions and count are allowed, the vectors span and close, and the all-ones scaling gives frame bound 2.",
+        "preparer": "site-publication-216882e40d0955aa0b726acf7c56215e9bebb621",
+        "reviewer": "site-review-j47YCeX7O5jU3IzUkAP_hEAgkV8pO7JPEHZZSPEbN7g",
+        "source_sha256": "71391a8f0ae134391b1b5c06483a8199669b38fc80db78f81cab39fd13ddd3ee",
+        "target_digest": "41bab5f244890976e0cd9f92fb2cc7c5b062fa8f8a34750ea8364024d47db2c8"
+      },
       "source": {
         "authors": [
           "Piotr Bereza",
@@ -36,7 +60,7 @@
         "revision": "216882e40d0955aa0b726acf7c56215e9bebb621",
         "sha256": "71391a8f0ae134391b1b5c06483a8199669b38fc80db78f81cab39fd13ddd3ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "41bab5f244890976e0cd9f92fb2cc7c5b062fa8f8a34750ea8364024d47db2c8"
     }
   }
