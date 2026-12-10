@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071921-551A-BerezaNonminimalSTightICSimplexLift",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every measurement under these hypotheses, establish the following proposed geometric characterization of strict s-tightness.\n\nThere exist $s_i>0$ and $A>0$ with\n$$\n\\sum_{i=1}^n s_i^2\\langle x,\\psi_i\\rangle\\psi_i=Ax\\qquad(x\\in H)\n$$\nif and only if there exist a real inner product space $E$ of dimension $n-1$, affinely independent vertices $R_1,\\ldots,R_n\\in E$, numbers $p_i>0$ with $\\sum_i p_i=1$ and $\\sum_i p_iR_i=0$, and a linear map $Q:E\\to H$ satisfying all of the following.\n\n- The origin lies in the interior of $\\operatorname{conv}\\{R_1,\\ldots,R_n\\}$. This simplex is acute orthocentric with orthocentre $0$: $R_i$ is perpendicular to the direction space of the facet opposite $R_i$ for each $i$, and $0<\\angle(R_i-R_k,R_j-R_k)<\\pi/2$ for every pairwise distinct $i,j,k$.\n- For some $\\sigma>0$, its Gram matrix is\n$$\n\\langle R_i,R_j\\rangle=\\sigma\\left(\\frac{\\delta_{ij}}{p_i}-1\\right)\\quad(1\\le i,j\\le n),\n$$\nwhere $\\delta_{ij}$ is the Kronecker delta.\n- Writing $Q^*$ for the adjoint, $QQ^*=I_H$, $Q^*$ is an isometry, and $Q^*Q$ equals the orthogonal projection onto $\\operatorname{range}(Q^*)$. The prescribed weighted outcomes are recovered by\n$$\nQR_i=\\frac{c_i}{p_i}\\psi_i\\qquad(1\\le i\\le n).\n$$\n\nThus the proposed configuration is a labelled acute orthocentric simplex in a larger Euclidean space, with positive barycentric coordinates and a coisometric image.",
+          "title": "Orthocentric simplex lifts of nonminimal s-tight informationally complete measurements",
+          "value": "The characterization extends the geometric interpretation of strict scalability to measurements with more outcomes than a simplex in the state space has vertices. It retains each outcome label and relates the measurement probabilities to positive barycentric coordinates in the lift."
+        },
+        "zh": {
+          "statement": "对每个满足上述假设的测量，证明以下关于严格 s-紧性的几何刻画。\n\n存在 $s_i>0$ 和 $A>0$，使得\n$$\n\\sum_{i=1}^n s_i^2\\langle x,\\psi_i\\rangle\\psi_i=Ax\\qquad(x\\in H),\n$$\n当且仅当存在维数为 $n-1$ 的实内积空间 $E$、仿射无关的顶点 $R_1,\\ldots,R_n\\in E$、满足 $\\sum_i p_i=1$ 和 $\\sum_i p_iR_i=0$ 的正数 $p_i>0$，以及线性映射 $Q:E\\to H$，满足以下所有条件。\n\n- 原点位于 $\\operatorname{conv}\\{R_1,\\ldots,R_n\\}$ 的内部。该单纯形是以 $0$ 为垂心的锐角垂心单纯形。对每个 $i$，$R_i$ 垂直于其对面的面的方向空间。任意两两不同的 $i,j,k$ 均满足 $0<\\angle(R_i-R_k,R_j-R_k)<\\pi/2$。\n- 存在 $\\sigma>0$，使其 Gram 矩阵满足\n$$\n\\langle R_i,R_j\\rangle=\\sigma\\left(\\frac{\\delta_{ij}}{p_i}-1\\right)\\quad(1\\le i,j\\le n),\n$$\n其中 $\\delta_{ij}$ 为 Kronecker 符号。\n- 记 $Q^*$ 为伴随映射，则 $QQ^*=I_H$，$Q^*$ 为等距映射，$Q^*Q$ 等于到 $\\operatorname{range}(Q^*)$ 的正交投影。给定权重的测量结果满足\n$$\nQR_i=\\frac{c_i}{p_i}\\psi_i\\qquad(1\\le i\\le n).\n$$\n\n这一几何构形是在更高维欧氏空间中保留全部标号、具有正重心坐标并通过余等距映射恢复测量的锐角垂心单纯形。",
+          "title": "非最小 s-紧信息完备测量的垂心单纯形提升",
+          "value": "这一刻画把严格可缩放性的几何解释推广到测量结果数超过状态空间中单纯形顶点数的情形，并通过提升空间中的正重心坐标联系测量概率，保留全部测量结果标号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Piotr Bereza",
+          "Wojciech Słomczyński",
+          "Anna Szymusiak"
+        ],
+        "locator": "§8.4(i), “Beyond minimality”, printed p. 30 (PDF p. 30). “Which geometric configuration plays the role of the orthocentric simplex for non-minimal s-tight IC measurements?”",
+        "path": "README.md",
+        "prior_credit": "Bereza, Słomczyński and Szymusiak pose the nonminimal geometric question in §8.4(i). The TrureTuring archive (issue #38446) formulates the weighted simplex-lift characterization and the fixed Lean theorem establishes its equivalence with strict scalability.",
+        "revision": "216882e40d0955aa0b726acf7c56215e9bebb621",
+        "sha256": "71391a8f0ae134391b1b5c06483a8199669b38fc80db78f81cab39fd13ddd3ee"
+      },
+      "state": "preparing",
+      "target_digest": "41bab5f244890976e0cd9f92fb2cc7c5b062fa8f8a34750ea8364024d47db2c8"
+    }
+  }
 }
