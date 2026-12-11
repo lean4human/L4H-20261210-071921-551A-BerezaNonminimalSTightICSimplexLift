@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be a finite-dimensional real inner product space with $d=\\dim H$, and let $S\\subseteq H$ be compact and convex with $0\\in\\operatorname{int} S$.",
+      "id": "state-space",
+      "lean_fragment": "  compact : IsCompact S\n  convex : Convex ℝ S\n  zero_interior : (0 : H) ∈ interior S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $n>d+1$ labelled outcomes $(\\psi_i,c_i)_{i=1}^n$ with",
+      "id": "labelled-nonminimal-measurement",
+      "lean_fragment": "  ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    [FiniteDimensional ℝ H] (n : ℕ) (S : Set H) (ψ : Fin n → H) (c : Fin n → ℝ),\n    BerezaNonminimalMeasurement S ψ c →\n    Submodule.span ℝ (Set.range ψ) = ⊤ →\n    finrank ℝ H + 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\psi_i\\in S^\\star=\\{y\\in H:\\langle y,x\\rangle\\geq -1\\text{ for all }x\\in S\\},\\quad c_i>0,\\quad \\sum_{i=1}^n c_i=1,\\quad \\sum_{i=1}^n c_i\\psi_i=0.\n$$",
+      "id": "effects-and-closure",
+      "lean_fragment": "  dual : ∀ i x, x ∈ S → -1 ≤ ⟪ψ i, x⟫_ℝ\n  positive : ∀ i, 0 < c i\n  normalized : ∑ i, c i = 1\n  closure : ∑ i, c i • ψ i = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\operatorname{span}\\{\\psi_i:1\\le i\\le n\\}=H$ (informational completeness). The outcomes are indexed by their labels, with no distinctness or nonzero-vector requirement.",
+      "id": "informational-completeness",
+      "lean_fragment": "Submodule.span ℝ (Set.range ψ) = ⊤ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exist $s_i>0$ and $A>0$ with\n$$\n\\sum_{i=1}^n s_i^2\\langle x,\\psi_i\\rangle\\psi_i=Ax\\qquad(x\\in H)\n$$",
+      "id": "strict-frame-operator",
+      "lean_fragment": "  ∃ (s : Fin n → ℝ) (A : ℝ), (∀ i, 0 < s i) ∧ 0 < A ∧\n    ∀ x : H, (∑ i, (s i ^ 2 * ⟪x, ψ i⟫_ℝ) • ψ i) = A • x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if there exist a real inner product space $E$ of dimension $n-1$, affinely independent vertices $R_1,\\ldots,R_n\\in E$, numbers $p_i>0$ with $\\sum_i p_i=1$ and $\\sum_i p_iR_i=0$, and a linear map $Q:E\\to H$ satisfying all of the following.",
+      "id": "lift-space-and-barycentrics",
+      "lean_fragment": "  E : Type\n  [normed : NormedAddCommGroup E]\n  [innerProduct : InnerProductSpace ℝ E]\n  [finiteDimensional : FiniteDimensional ℝ E]\n  dimension : finrank ℝ E = Fintype.card (Fin n) - 1\n  R : Fin n → E\n  independent : AffineIndependent ℝ R\n  p : Fin n → ℝ\n  barycentric : (∀ i, 0 < p i) ∧ (∑ i, p i) = 1 ∧ (∑ i, p i • R i) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The origin lies in the interior of $\\operatorname{conv}\\{R_1,\\ldots,R_n\\}$. This simplex is acute orthocentric with orthocentre $0$: $R_i$ is perpendicular to the direction space of the facet opposite $R_i$ for each $i$, and $0<\\angle(R_i-R_k,R_j-R_k)<\\pi/2$ for every pairwise distinct $i,j,k$.",
+      "id": "interior-orthocentre-and-acuteness",
+      "lean_fragment": "  origin_interior : (0 : E) ∈ interior (convexHull ℝ (Set.range R))\n  gram : ∃ σ : ℝ, 0 < σ ∧ ∀ i j,\n    ⟪R i, R j⟫_ℝ = σ * ((if i = j then (p i)⁻¹ else 0) - 1)\n  orthocentre : ∀ i, R i ∈ (vectorSpan ℝ (R '' {j | j ≠ i}))ᗮ\n  acute : ∀ i j k, i ≠ j → i ≠ k → j ≠ k →\n    InnerProductGeometry.angle (R i - R k) (R j - R k) ∈ Set.Ioo 0 (Real.pi / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For some $\\sigma>0$, its Gram matrix is\n$$\n\\langle R_i,R_j\\rangle=\\sigma\\left(\\frac{\\delta_{ij}}{p_i}-1\\right)\\quad(1\\le i,j\\le n),\n$$\nwhere $\\delta_{ij}$ is the Kronecker delta.",
+      "id": "signed-gram-matrix",
+      "lean_fragment": "  gram : ∃ σ : ℝ, 0 < σ ∧ ∀ i j,\n    ⟪R i, R j⟫_ℝ = σ * ((if i = j then (p i)⁻¹ else 0) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $Q^*$ for the adjoint, $QQ^*=I_H$, $Q^*$ is an isometry, and $Q^*Q$ equals the orthogonal projection onto $\\operatorname{range}(Q^*)$.",
+      "id": "adjoint-coisometry-and-projection",
+      "lean_fragment": "  Q : E →ₗ[ℝ] H\n  coisometry : ∀ x, Q (Q.adjoint x) = x\n  adjoint_isometry : Isometry Q.adjoint\n  projection : Q.adjoint.comp Q = (LinearMap.range Q.adjoint).starProjection.toLinearMap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Writing $Q^*$ for the adjoint, $QQ^*=I_H$, $Q^*$ is an isometry, and $Q^*Q$ equals the orthogonal projection onto $\\operatorname{range}(Q^*)$. The prescribed weighted outcomes are recovered by\n$$\nQR_i=\\frac{c_i}{p_i}\\psi_i\\qquad(1\\le i\\le n).\n$$",
+      "id": "prescribed-weighted-outcomes",
+      "lean_fragment": "image : ∀ i, Q (R i) = (c i / p i) • ψ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every measurement under these hypotheses, establish the following proposed geometric characterization of strict s-tightness.\n\nThere exist $s_i>0$ and $A>0$ with\n$$\n\\sum_{i=1}^n s_i^2\\langle x,\\psi_i\\rangle\\psi_i=Ax\\qquad(x\\in H)\n$$\nif and only if there exist a real inner product space $E$ of dimension $n-1$, affinely independent vertices $R_1,\\ldots,R_n\\in E$, numbers $p_i>0$ with $\\sum_i p_i=1$ and $\\sum_i p_iR_i=0$, and a linear map $Q:E\\to H$ satisfying all of the following.",
+      "id": "universal-biconditional",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    [FiniteDimensional ℝ H] (n : ℕ) (S : Set H) (ψ : Fin n → H) (c : Fin n → ℝ),\n    BerezaNonminimalMeasurement S ψ c →\n    Submodule.span ℝ (Set.range ψ) = ⊤ →\n    finrank ℝ H + 1 < n →\n    (BerezaNonminimalStrictSTight ψ ↔ Nonempty (BerezaNonminimalSimplexLift ψ c))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-216882e40d0955aa0b726acf7c56215e9bebb621",
+  "reading": {
+    "en": {
+      "contribution": "For each fixed nonminimal informationally complete measurement, the target relates strictly positive scalability to a full-dimensional acute orthocentric simplex with a prescribed coisometric image. All measurement labels and the original weights enter the recovery equation.",
+      "credit": "Piotr Bereza, Wojciech Słomczyński and Anna Szymusiak pose the geometric question in arXiv:2608.00809v1, §8.4(i), p. 30. TrureTuring issue #38446 and the pinned theorem Bereza38446.nonminimal_strictSTightIC_iff_simplexLift specify and establish the weighted-lift answer.",
+      "motivation": "With more than d+1 outcomes, the full labelled family cannot be represented by the vertices of a simplex in the original d-dimensional measurement space. The lift gives strict scalability a barycentric interpretation.",
+      "statement": "For every measurement under these hypotheses, establish the following proposed geometric characterization of strict s-tightness.\n\nThere exist $s_i>0$ and $A>0$ with\n$$\n\\sum_{i=1}^n s_i^2\\langle x,\\psi_i\\rangle\\psi_i=Ax\\qquad(x\\in H)\n$$\nif and only if there exist a real inner product space $E$ of dimension $n-1$, affinely independent vertices $R_1,\\ldots,R_n\\in E$, numbers $p_i>0$ with $\\sum_i p_i=1$ and $\\sum_i p_iR_i=0$, and a linear map $Q:E\\to H$ satisfying all of the following.\n\n- The origin lies in the interior of $\\operatorname{conv}\\{R_1,\\ldots,R_n\\}$. This simplex is acute orthocentric with orthocentre $0$: $R_i$ is perpendicular to the direction space of the facet opposite $R_i$ for each $i$, and $0<\\angle(R_i-R_k,R_j-R_k)<\\pi/2$ for every pairwise distinct $i,j,k$.\n- For some $\\sigma>0$, its Gram matrix is\n$$\n\\langle R_i,R_j\\rangle=\\sigma\\left(\\frac{\\delta_{ij}}{p_i}-1\\right)\\quad(1\\le i,j\\le n),\n$$\nwhere $\\delta_{ij}$ is the Kronecker delta.\n- Writing $Q^*$ for the adjoint, $QQ^*=I_H$, $Q^*$ is an isometry, and $Q^*Q$ equals the orthogonal projection onto $\\operatorname{range}(Q^*)$. The prescribed weighted outcomes are recovered by\n$$\nQR_i=\\frac{c_i}{p_i}\\psi_i\\qquad(1\\le i\\le n).\n$$\n\nThus the proposed configuration is a labelled acute orthocentric simplex in a larger Euclidean space, with positive barycentric coordinates and a coisometric image.",
+      "title": "Orthocentric simplex lifts of nonminimal s-tight informationally complete measurements"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个给定的非最小信息完备测量刻画严格 s-紧性，要求存在锐角垂心单纯形及满足指定像关系的余等距映射。像关系使用原测量的所有标号和权重。",
+      "credit": "Piotr Bereza、Wojciech Słomczyński 和 Anna Szymusiak 在 arXiv:2608.00809v1 第 30 页第 8.4(i) 节提出几何问题。带权提升的精确刻画及双向证明来自 TrureTuring 的第 38446 号问题及其固定 Lean 声明。",
+      "motivation": "当测量结果超过 d+1 个时，原状态空间内的单纯形顶点数不足以保留所有标号。提升到更高维空间后，可以用重心坐标解释严格可缩放性。",
+      "statement": "对每个满足上述假设的测量，证明以下关于严格 s-紧性的几何刻画。\n\n存在 $s_i>0$ 和 $A>0$，使得\n$$\n\\sum_{i=1}^n s_i^2\\langle x,\\psi_i\\rangle\\psi_i=Ax\\qquad(x\\in H),\n$$\n当且仅当存在维数为 $n-1$ 的实内积空间 $E$、仿射无关的顶点 $R_1,\\ldots,R_n\\in E$、满足 $\\sum_i p_i=1$ 和 $\\sum_i p_iR_i=0$ 的正数 $p_i>0$，以及线性映射 $Q:E\\to H$，满足以下所有条件。\n\n- 原点位于 $\\operatorname{conv}\\{R_1,\\ldots,R_n\\}$ 的内部。该单纯形是以 $0$ 为垂心的锐角垂心单纯形。对每个 $i$，$R_i$ 垂直于其对面的面的方向空间。任意两两不同的 $i,j,k$ 均满足 $0<\\angle(R_i-R_k,R_j-R_k)<\\pi/2$。\n- 存在 $\\sigma>0$，使其 Gram 矩阵满足\n$$\n\\langle R_i,R_j\\rangle=\\sigma\\left(\\frac{\\delta_{ij}}{p_i}-1\\right)\\quad(1\\le i,j\\le n),\n$$\n其中 $\\delta_{ij}$ 为 Kronecker 符号。\n- 记 $Q^*$ 为伴随映射，则 $QQ^*=I_H$，$Q^*$ 为等距映射，$Q^*Q$ 等于到 $\\operatorname{range}(Q^*)$ 的正交投影。给定权重的测量结果满足\n$$\nQR_i=\\frac{c_i}{p_i}\\psi_i\\qquad(1\\le i\\le n).\n$$\n\n这一几何构形是在更高维欧氏空间中保留全部标号、具有正重心坐标并通过余等距映射恢复测量的锐角垂心单纯形。",
+      "title": "非最小 s-紧信息完备测量的垂心单纯形提升"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071921-551A-BerezaNonminimalSTightICSimplexLift",
+  "review_scope": {
+    "boundary_cases": "The condition n>d+1 excludes minimal measurements. Repeated or zero measurement vectors retain positive outcome weights and their labels. With d=0 and n=2 the lift is a segment and the distinct-triple condition is empty.",
+    "correspondence": {
+      "conclusion": "Strict positive scalings yield the single all-vector frame identity exactly when there exists an (n−1)-dimensional lift satisfying the barycentric, Gram, interior, angle, normality, adjoint and per-label recovery requirements.",
+      "correspondence": "Each clause uses verbatim text from the frozen README and a verbatim fragment from Target.lean. The decoded English and Chinese publication fields express the same mathematical obligations and match the supplied same-version KaTeX record.",
+      "definitions": "Proposition 2 and Definitions 3 and 6 supply the measurement, strict frame and IC conditions. Section 3, Theorem 7(b), Definition 8, Proposition 9 and Definition 10 supply the simplex terminology. The archive specifies the lift and map.",
+      "hypotheses": "The target fixes a finite-dimensional real inner product space with a compact convex state body containing zero in its interior. The n>d+1 labelled vectors satisfy dual membership, positive normalized weights, weighted closure and spanning.",
+      "reviewer": "site-review-j47YCeX7O5jU3IzUkAP_hEAgkV8pO7JPEHZZSPEbN7g",
+      "scope": "The original problem is §8.4(i). The broader dimension quantifier belongs to the archive’s precise answer, whose specialization covers the paper’s d≥2 convention. The realisability, chirality and instrument questions have independent source coordinates.",
+      "source_statement": "The authors ask which geometric configuration plays the role of the orthocentric simplex for non-minimal s-tight IC measurements. The frozen README specifies the weighted simplex lift as the proposed answer and includes the entire biconditional."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proposed proof imports Target and D5.S3.Analytic.Convexity.BerezaMeasurementSimplexLift with TrureTuring pinned at 1161e97e2525bf5f234321685d4420c8c52f30a4. The pinned endpoint supplies both directions.",
+    "domains": "Lean quantifies H with a real inner product and finite dimension and takes S : Set H. Fin n encodes the two labelled families. The lift can be chosen in a finite-dimensional real coordinate space, as permitted by its E : Type field.",
+    "nonvacuity": "Take the closed unit disk in the Euclidean plane with the four signed coordinate vectors and weights 1/4. Both dimensions and count are allowed, the vectors span and close, and the all-ones scaling gives frame bound 2.",
+    "preparer": "site-publication-216882e40d0955aa0b726acf7c56215e9bebb621",
+    "reviewer": "site-review-j47YCeX7O5jU3IzUkAP_hEAgkV8pO7JPEHZZSPEbN7g",
+    "source_sha256": "71391a8f0ae134391b1b5c06483a8199669b38fc80db78f81cab39fd13ddd3ee",
+    "target_digest": "41bab5f244890976e0cd9f92fb2cc7c5b062fa8f8a34750ea8364024d47db2c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Piotr Bereza",
+      "Wojciech Słomczyński",
+      "Anna Szymusiak"
+    ],
+    "locator": "§8.4(i), “Beyond minimality”, printed p. 30 (PDF p. 30). “Which geometric configuration plays the role of the orthocentric simplex for non-minimal s-tight IC measurements?”",
+    "path": "README.md",
+    "prior_credit": "Bereza, Słomczyński and Szymusiak pose the nonminimal geometric question in §8.4(i). The TrureTuring archive (issue #38446) formulates the weighted simplex-lift characterization and the fixed Lean theorem establishes its equivalence with strict scalability.",
+    "revision": "216882e40d0955aa0b726acf7c56215e9bebb621",
+    "sha256": "71391a8f0ae134391b1b5c06483a8199669b38fc80db78f81cab39fd13ddd3ee"
+  },
+  "source_digest": "71391a8f0ae134391b1b5c06483a8199669b38fc80db78f81cab39fd13ddd3ee",
+  "sources": {
+    "README.md": {
+      "sha256": "71391a8f0ae134391b1b5c06483a8199669b38fc80db78f81cab39fd13ddd3ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators InnerProductSpace\nopen Finset Module\n\nuniverse u\n\nstructure BerezaNonminimalMeasurement {n : ℕ} {H : Type u}\n    [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (S : Set H) (ψ : Fin n → H) (c : Fin n → ℝ) : Prop where\n  compact : IsCompact S\n  convex : Convex ℝ S\n  zero_interior : (0 : H) ∈ interior S\n  dual : ∀ i x, x ∈ S → -1 ≤ ⟪ψ i, x⟫_ℝ\n  positive : ∀ i, 0 < c i\n  normalized : ∑ i, c i = 1\n  closure : ∑ i, c i • ψ i = 0\n\ndef BerezaNonminimalStrictSTight {n : ℕ} {H : Type u}\n    [NormedAddCommGroup H] [InnerProductSpace ℝ H] (ψ : Fin n → H) : Prop :=\n  ∃ (s : Fin n → ℝ) (A : ℝ), (∀ i, 0 < s i) ∧ 0 < A ∧\n    ∀ x : H, (∑ i, (s i ^ 2 * ⟪x, ψ i⟫_ℝ) • ψ i) = A • x\n\nstructure BerezaNonminimalSimplexLift {n : ℕ} {H : Type u}\n    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]\n    (ψ : Fin n → H) (c : Fin n → ℝ) where\n  E : Type\n  [normed : NormedAddCommGroup E]\n  [innerProduct : InnerProductSpace ℝ E]\n  [finiteDimensional : FiniteDimensional ℝ E]\n  dimension : finrank ℝ E = Fintype.card (Fin n) - 1\n  R : Fin n → E\n  independent : AffineIndependent ℝ R\n  p : Fin n → ℝ\n  barycentric : (∀ i, 0 < p i) ∧ (∑ i, p i) = 1 ∧ (∑ i, p i • R i) = 0\n  origin_interior : (0 : E) ∈ interior (convexHull ℝ (Set.range R))\n  gram : ∃ σ : ℝ, 0 < σ ∧ ∀ i j,\n    ⟪R i, R j⟫_ℝ = σ * ((if i = j then (p i)⁻¹ else 0) - 1)\n  orthocentre : ∀ i, R i ∈ (vectorSpan ℝ (R '' {j | j ≠ i}))ᗮ\n  acute : ∀ i j k, i ≠ j → i ≠ k → j ≠ k →\n    InnerProductGeometry.angle (R i - R k) (R j - R k) ∈ Set.Ioo 0 (Real.pi / 2)\n  Q : E →ₗ[ℝ] H\n  coisometry : ∀ x, Q (Q.adjoint x) = x\n  adjoint_isometry : Isometry Q.adjoint\n  projection : Q.adjoint.comp Q = (LinearMap.range Q.adjoint).starProjection.toLinearMap\n  image : ∀ i, Q (R i) = (c i / p i) • ψ i\n\ndef wishpool_target_prop : Prop :=\n  ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    [FiniteDimensional ℝ H] (n : ℕ) (S : Set H) (ψ : Fin n → H) (c : Fin n → ℝ),\n    BerezaNonminimalMeasurement S ψ c →\n    Submodule.span ℝ (Set.range ψ) = ⊤ →\n    finrank ℝ H + 1 < n →\n    (BerezaNonminimalStrictSTight ψ ↔ Nonempty (BerezaNonminimalSimplexLift ψ c))\n",
+    "state": "preparing",
+    "target_digest": "41bab5f244890976e0cd9f92fb2cc7c5b062fa8f8a34750ea8364024d47db2c8"
+  },
+  "target_id": "proposition"
+}
